@@ -3,9 +3,9 @@ package main
 import (
 	"log"
 	"net/http"
-	"os"
 	"time"
 
+	"github.com/MiguelLTadeo/NoteTakingAppGo/internal/config"
 	"github.com/MiguelLTadeo/NoteTakingAppGo/internal/handlers"
 	"github.com/joho/godotenv"
 )
@@ -17,10 +17,10 @@ func main() {
 		panic(err)
 	}
 
-	srvPort := os.Getenv("PORT")
+	config := config.Load()
 
 	srv := &http.Server{
-		Addr:         ":" + srvPort,
+		Addr:         ":" + config.Port,
 		Handler:      handlers.NewRoter(),
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
